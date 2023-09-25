@@ -104,8 +104,8 @@ async def evaluate(sample: Sample) -> bool:
     reverse = (len(base_summary) + len(cod_summary)) % 2 == 0
     result = await evaluator.aevaluate_string_pairs(
         input=f"Give a summary of the following article:\n\n{sample.article}",
-        prediction=sample.final_summary if not reverse else sample.starting_summary,
-        prediction_b=sample.starting_summary if not reverse else sample.final_summary,
+        prediction=cod_summary if not reverse else base_summary,
+        prediction_b=base_summary if not reverse else cod_summary,
     )
     print(result)
     if reverse:
@@ -136,3 +136,6 @@ async def main() -> None:
 
 if __name__ == "__main__":
     asyncio.run(main())
+
+# N=100 With first and last summary
+# Win rate: 79%
