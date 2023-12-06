@@ -1,4 +1,5 @@
 """Tests for the various PDF parsers."""
+from pathlib import Path
 from typing import Iterator
 
 import pytest
@@ -11,7 +12,14 @@ from langchain_community.document_loaders.parsers.pdf import (
     PyPDFium2Parser,
     PyPDFParser,
 )
-from tests.data import HELLO_PDF, LAYOUT_PARSER_PAPER_PDF
+
+_THIS_DIR = Path(__file__).parents[3]
+
+_EXAMPLES_DIR = _THIS_DIR / "examples"
+
+# Paths to test PDF files
+HELLO_PDF = _EXAMPLES_DIR / "hello.pdf"
+LAYOUT_PARSER_PAPER_PDF = _EXAMPLES_DIR / "layout-parser-paper.pdf"
 
 
 def _assert_with_parser(parser: BaseBlobParser, splits_by_page: bool = True) -> None:

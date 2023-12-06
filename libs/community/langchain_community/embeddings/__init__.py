@@ -7,14 +7,13 @@ from different APIs and services.
 
 .. code-block::
 
-    Embeddings --> <name>Embeddings  # Examples: OpenAIEmbeddings, HuggingFaceEmbeddings
+    Embeddings --> <name>Embeddings  # Examples: BedrockEmbeddings, HuggingFaceEmbeddings
 """
 
 
 import logging
 from typing import Any
 
-from langchain_openai.embeddings import AzureOpenAIEmbeddings, OpenAIEmbeddings
 
 from langchain_community.embeddings.aleph_alpha import (
     AlephAlphaAsymmetricSemanticEmbedding,
@@ -85,8 +84,6 @@ from langchain_community.embeddings.xinference import XinferenceEmbeddings
 logger = logging.getLogger(__name__)
 
 __all__ = [
-    "OpenAIEmbeddings",
-    "AzureOpenAIEmbeddings",
     "CacheBackedEmbeddings",
     "ClarifaiEmbeddings",
     "CohereEmbeddings",

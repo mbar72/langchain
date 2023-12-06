@@ -17,8 +17,6 @@ an interface where "chat messages" are the inputs and outputs.
     AIMessage, BaseMessage, HumanMessage
 """  # noqa: E501
 
-from langchain_openai.chat_models import AzureChatOpenAI, ChatOpenAI
-
 from langchain_community.chat_models.anthropic import ChatAnthropic
 from langchain_community.chat_models.anyscale import ChatAnyscale
 from langchain_community.chat_models.baichuan import ChatBaichuan
@@ -49,9 +47,7 @@ from langchain_community.chat_models.volcengine_maas import VolcEngineMaasChat
 from langchain_community.chat_models.yandex import ChatYandexGPT
 
 __all__ = [
-    "ChatOpenAI",
     "BedrockChat",
-    "AzureChatOpenAI",
     "FakeListChatModel",
     "PromptLayerChatOpenAI",
     "ChatDatabricks",

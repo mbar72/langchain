@@ -4,14 +4,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from langchain_community.chat_models import BedrockChat
-from langchain_community.chat_models.meta import convert_messages_to_prompt_llama
-from langchain_community.schema import (
+from langchain_core.messages import (
     AIMessage,
     BaseMessage,
     HumanMessage,
     SystemMessage,
 )
+
+from langchain_community.chat_models import BedrockChat
+from langchain_community.chat_models.meta import convert_messages_to_prompt_llama
 
 
 @pytest.mark.parametrize(
