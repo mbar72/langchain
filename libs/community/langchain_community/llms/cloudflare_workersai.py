@@ -31,7 +31,7 @@ class CloudflareWorkersAI(LLM):
                 api_token=my_api_token,
                 model=llm_model
             )
-    """
+    """  # noqa: E501
 
     account_id: str
     api_token: str

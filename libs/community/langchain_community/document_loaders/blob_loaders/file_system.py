@@ -47,7 +47,7 @@ class FileSystemBlobLoader(BlobLoader):
         loader = FileSystemBlobLoader("/path/to/directory")
         for blob in loader.yield_blobs():
             print(blob)
-    """
+    """  # noqa: E501
 
     def __init__(
         self,
@@ -96,7 +96,7 @@ class FileSystemBlobLoader(BlobLoader):
                     glob="**/*.txt",
                     exclude=["**/*.py", "**/*.pyc"]
                 )
-        """
+        """  # noqa: E501
         if isinstance(path, Path):
             _path = path
         elif isinstance(path, str):

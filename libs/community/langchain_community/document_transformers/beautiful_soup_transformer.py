@@ -8,10 +8,12 @@ class BeautifulSoupTransformer(BaseDocumentTransformer):
 
     Example:
         .. code-block:: python
+
             from langchain_community.document_transformers import BeautifulSoupTransformer
+
             bs4_transformer = BeautifulSoupTransformer()
             docs_transformed = bs4_transformer.transform_documents(docs)
-    """
+    """  # noqa: E501
 
     def __init__(self) -> None:
         """

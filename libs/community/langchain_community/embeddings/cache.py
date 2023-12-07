@@ -77,7 +77,7 @@ class CacheBackedEmbeddings(Embeddings):
 
             # Embeddings are retrieved from the cache, no computation is done
             embeddings = embedder.embed_documents(["hello", "goodbye"])
-    """
+    """  # noqa: E501
 
     def __init__(
         self,

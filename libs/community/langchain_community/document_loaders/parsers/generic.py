@@ -30,7 +30,7 @@ class MimeTypeBasedParser(BaseBlobParser):
             },
             fallback_parser=...,
         )
-    """
+    """  # noqa: E501
 
     def __init__(
         self,
