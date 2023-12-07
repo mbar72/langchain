@@ -118,7 +118,7 @@ class SelfHostedHuggingFaceInstructEmbeddings(SelfHostedHuggingFaceEmbeddings):
             gpu = rh.cluster(name='rh-a10x', instance_type='A100:1')
             hf = SelfHostedHuggingFaceInstructEmbeddings(
                 model_name=model_name, hardware=gpu)
-    """
+    """  # noqa: E501
 
     model_id: str = DEFAULT_INSTRUCT_MODEL
     """Model name to use."""

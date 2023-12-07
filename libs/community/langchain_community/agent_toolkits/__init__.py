@@ -23,7 +23,7 @@ from langchain_community.agent_toolkits.amadeus.toolkit import AmadeusToolkit
 from langchain_community.agent_toolkits.azure_cognitive_services import (
     AzureCognitiveServicesToolkit,
 )
-from langchain_community.agent_toolkits.conversational_retrieval.openai_functions import (
+from langchain_community.agent_toolkits.conversational_retrieval.openai_functions import (  # noqa: E501
     create_conversational_retrieval_agent,
 )
 from langchain_community.agent_toolkits.file_management.toolkit import (

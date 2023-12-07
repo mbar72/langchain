@@ -17,7 +17,7 @@ class JohnSnowLabsEmbeddings(BaseModel, Embeddings):
 
             embedding = JohnSnowLabsEmbeddings(model='embed_sentence.bert')
             output = embedding.embed_query("foo bar")
-    """
+    """  # noqa: E501
 
     model: Any = "embed_sentence.bert"
 

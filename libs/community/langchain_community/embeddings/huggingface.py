@@ -320,7 +320,7 @@ class HuggingFaceInferenceAPIEmbeddings(BaseModel, Embeddings):
                 )
                 texts = ["Hello, world!", "How are you?"]
                 hf_embeddings.embed_documents(texts)
-        """
+        """  # noqa: E501
         response = requests.post(
             self._api_url,
             headers=self._headers,
