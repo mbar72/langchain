@@ -1,12 +1,19 @@
 from __future__ import annotations
 
+import warnings
 from typing import Any, Optional, cast
 
 from langchain_text_splitters.base import TextSplitter, Tokenizer, split_text_on_tokens
 
 
 class SentenceTransformersTokenTextSplitter(TextSplitter):
-    """Splitting text to tokens using sentence model tokenizer."""
+    """Splitting text to tokens using sentence model tokenizer.
+
+    .. deprecated:: 0.3.9
+        SentenceTransformersTokenTextSplitter is deprecated due to heavy dependencies
+        (torch, pillow). Use TransformersTokenTextSplitter instead which provides
+        the same functionality with lighter dependencies.
+    """
 
     def __init__(
         self,
@@ -16,6 +23,13 @@ class SentenceTransformersTokenTextSplitter(TextSplitter):
         **kwargs: Any,
     ) -> None:
         """Create a new TextSplitter."""
+        warnings.warn(
+            "SentenceTransformersTokenTextSplitter is deprecated due to heavy "
+            "dependencies (torch, pillow). Use TransformersTokenTextSplitter "
+            "instead which provides the same functionality with lighter dependencies.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         super().__init__(**kwargs, chunk_overlap=chunk_overlap)
 
         try:
