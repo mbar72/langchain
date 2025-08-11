@@ -46,6 +46,7 @@ class EncoderBackedStore(BaseStore[K, V]):
         store.mset([(1, 3.14), (2, 2.718)])
         values = store.mget([1, 2])  # Retrieves [3.14, 2.718]
         store.mdelete([1, 2])  # Deletes the keys 1 and 2
+
     """
 
     def __init__(
@@ -106,7 +107,9 @@ class EncoderBackedStore(BaseStore[K, V]):
         await self.store.amdelete(encoded_keys)
 
     def yield_keys(
-        self, *, prefix: Optional[str] = None
+        self,
+        *,
+        prefix: Optional[str] = None,
     ) -> Union[Iterator[K], Iterator[str]]:
         """Get an iterator over keys that match the given prefix."""
         # For the time being this does not return K, but str
@@ -114,7 +117,9 @@ class EncoderBackedStore(BaseStore[K, V]):
         yield from self.store.yield_keys(prefix=prefix)
 
     async def ayield_keys(
-        self, *, prefix: Optional[str] = None
+        self,
+        *,
+        prefix: Optional[str] = None,
     ) -> Union[AsyncIterator[K], AsyncIterator[str]]:
         """Get an iterator over keys that match the given prefix."""
         # For the time being this does not return K, but str
